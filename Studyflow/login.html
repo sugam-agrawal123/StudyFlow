@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — StudyFlow</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body data-auth-page="login">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="index.html" style="display:flex; align-items:center; gap:12px; color:#FFFFFF;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="brand-title" style="color:#FFFFFF; font-size:1.25rem;">StudyFlow</div>
+          <div style="font-size:0.78rem; color:#9AA8C7;">Plan smart. Study better. Stay ahead.</div>
+        </div>
+      </a>
+
+      <div class="auth-aside-content">
+        <h1>Welcome back to your study workspace.</h1>
+        <p>Keep track of assignments, lab submissions, lecture notes, and upcoming exam deadlines in one clean place.</p>
+        <ul class="auth-feature-list">
+          <li><span class="auth-feature-dot">&#10003;</span> Dynamic task dashboard &amp; deadline tracking</li>
+          <li><span class="auth-feature-dot">&#10003;</span> Subject-wise notes stored privately in Supabase</li>
+          <li><span class="auth-feature-dot">&#10003;</span> Real-time session persistence &amp; RLS security</li>
+        </ul>
+      </div>
+
+      <div style="font-size:0.82rem; color:#8A99B8;">StudyFlow &mdash; Student Productivity Platform</div>
+    </aside>
+
+    <main class="auth-main">
+      <div id="auth-container" style="width:100%; display:flex; justify-content:center;">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h2>Sign in to StudyFlow</h2>
+            <p>Enter your student email and password to continue.</p>
+          </div>
+
+          <div id="auth-alert" class="alert hidden" style="margin-bottom:14px;"></div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address <span class="required">*</span></label>
+              <input id="login-email" type="email" class="form-control" placeholder="student@college.edu" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <label class="form-label" for="login-password">Password <span class="required">*</span></label>
+                <a href="forgot-password.html" style="font-size:0.82rem; font-weight:600;">Forgot password?</a>
+              </div>
+              <input id="login-password" type="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+            </div>
+
+            <button type="submit" id="login-submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:4px;">Sign In</button>
+          </form>
+
+          <div class="auth-footer">
+            New to StudyFlow? <a href="signup.html" style="font-weight:600;">Create a student account</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

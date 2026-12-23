@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Student Task & Assignment Manager</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <header class="landing-nav">
+    <a href="index.html" style="display:flex; align-items:center; gap:10px; color:var(--text-primary);">
+      <div class="brand-logo" style="width:36px; height:36px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-title" style="font-size:1.15rem;">StudyFlow</div>
+      </div>
+    </a>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button type="button" id="landing-theme-btn" class="icon-btn" aria-label="Toggle Theme" title="Toggle Theme"></button>
+      <a href="dashboard.html" id="landing-signup-link" class="btn btn-primary">Open Dashboard</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div>
+        <span class="badge badge-primary">Student Productivity Platform</span>
+        <h1>Plan smart. Study better. Stay ahead.</h1>
+        <p>
+          Stop juggling assignments, exam dates, and scattered notes across messaging apps.
+          StudyFlow brings your subjects, deadlines, study materials, calendar, and task analytics into one focused workspace.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">Open StudyFlow Workspace</a>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:24px; font-size:0.86rem; color:var(--text-secondary);">
+          <span>&#10003; Subject-wise Task Tracking</span>
+          <span>&#10003; Study Materials Stored in Your Browser</span>
+          <span>&#10003; Deadline Calendar & Analytics</span>
+        </div>
+      </div>
+
+      <div class="landing-preview">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.06em;">Workspace Overview</div>
+            <h3 style="font-size:1.15rem; margin-top:2px;">Built for College Workflows</h3>
+          </div>
+          <span class="badge badge-success">Local Browser Storage</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+          <div style="padding:14px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border);">
+            <div style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">Task Types</div>
+            <div style="font-size:0.95rem; font-weight:700; margin-top:4px;">Assignments, Study, Projects, Exams</div>
+          </div>
+          <div style="padding:14px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border);">
+            <div style="font-size:0.76rem; color:var(--text-muted); font-weight:600;">File Storage</div>
+            <div style="font-size:0.95rem; font-weight:700; margin-top:4px;">PDF, DOC, PPT & Images</div>
+          </div>
+        </div>
+        <div style="padding:14px; border-radius:12px; background:var(--bg-subtle); border:1px solid var(--border); font-size:0.86rem; color:var(--text-secondary);">
+          Your workspace data and study materials are saved in this browser using local storage. No account or external database is required.
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div style="margin-bottom:26px;">
+        <h2 style="font-size:1.65rem;">Everything you need for the semester</h2>
+        <p style="color:var(--text-secondary); margin-top:6px;">Organized modules designed to keep coursework clear and deadlines stress-free.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-primary" style="margin-bottom:10px;">Tasks & Priorities</span>
+          <h3 style="font-size:1.06rem; margin-bottom:8px;">Smart Task Manager</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Create assignments, study blocks, projects, and exam prep with due dates, priority flags, filters, and reminders.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-success" style="margin-bottom:10px;">Subject Hub</span>
+          <h3 style="font-size:1.06rem; margin-bottom:8px;">Subject-Wise Organization</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Group every task and uploaded lecture note under your college subjects with completion progress per course.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-warning" style="margin-bottom:10px;">Calendar & Insights</span>
+          <h3 style="font-size:1.06rem; margin-bottom:8px;">Deadlines & Productivity</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary);">Visualize deadlines on monthly/agenda calendars and track task completion rates and weekly momentum.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initTheme, toggleTheme, ICONS } from './assets/js/ui.js';
+    const current = initTheme();
+    const themeBtn = document.getElementById('landing-theme-btn');
+    themeBtn.innerHTML = current === 'dark' ? ICONS.sun : ICONS.moon;
+    themeBtn.addEventListener('click', async () => {
+      const next = await toggleTheme(null, null);
+      themeBtn.innerHTML = next === 'dark' ? ICONS.sun : ICONS.moon;
+    });
+
+  </script>
+</body>
+</html>

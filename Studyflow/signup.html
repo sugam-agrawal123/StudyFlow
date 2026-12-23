@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — StudyFlow</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body data-auth-page="signup">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <a href="index.html" style="display:flex; align-items:center; gap:12px; color:#FFFFFF;">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="brand-title" style="color:#FFFFFF; font-size:1.25rem;">StudyFlow</div>
+          <div style="font-size:0.78rem; color:#9AA8C7;">Plan smart. Study better. Stay ahead.</div>
+        </div>
+      </a>
+
+      <div class="auth-aside-content">
+        <h1>Organize your entire semester in minutes.</h1>
+        <p>Create your student profile once and manage tasks, subjects, study materials, and progress securely from anywhere.</p>
+        <ul class="auth-feature-list">
+          <li><span class="auth-feature-dot">&#10003;</span> Passwords handled securely by Supabase Auth</li>
+          <li><span class="auth-feature-dot">&#10003;</span> Academic profile saved in PostgreSQL</li>
+          <li><span class="auth-feature-dot">&#10003;</span> Row Level Security keeps your data private</li>
+        </ul>
+      </div>
+
+      <div style="font-size:0.82rem; color:#8A99B8;">StudyFlow &mdash; Student Productivity Platform</div>
+    </aside>
+
+    <main class="auth-main">
+      <div id="auth-container" style="width:100%; display:flex; justify-content:center;">
+        <div class="auth-card" style="max-width:520px;">
+          <div class="auth-card-header">
+            <h2>Create your student account</h2>
+            <p>Set up your StudyFlow profile to start tracking tasks and notes.</p>
+          </div>
+
+          <div id="auth-alert" class="alert hidden" style="margin-bottom:14px;"></div>
+
+          <form id="signup-form" class="auth-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="signup-name">Full Name <span class="required">*</span></label>
+              <input id="signup-name" type="text" class="form-control" placeholder="e.g., Aarav Sharma" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-email">Email Address <span class="required">*</span></label>
+              <input id="signup-email" type="email" class="form-control" placeholder="aarav@college.edu" autocomplete="email" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="signup-college">College Name <span class="required">*</span></label>
+                <input id="signup-college" type="text" class="form-control" placeholder="e.g., ABC Institute of Tech" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="signup-course">Course <span class="required">*</span></label>
+                <input id="signup-course" type="text" class="form-control" placeholder="e.g., B.Tech" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="signup-branch">Branch <span class="required">*</span></label>
+                <input id="signup-branch" type="text" class="form-control" placeholder="e.g., CSE" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="signup-semester">Semester <span class="required">*</span></label>
+                <select id="signup-semester" class="form-select" required>
+                  <option value="">Select Semester</option>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="signup-password">Password <span class="required">*</span></label>
+                <input id="signup-password" type="password" class="form-control" placeholder="Min. 6 characters" autocomplete="new-password" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="signup-confirm-password">Confirm Password <span class="required">*</span></label>
+                <input id="signup-confirm-password" type="password" class="form-control" placeholder="Re-enter password" autocomplete="new-password" required />
+              </div>
+            </div>
+
+            <button type="submit" id="signup-submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:4px;">Create Student Account</button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="login.html" style="font-weight:600;">Sign in here</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>
